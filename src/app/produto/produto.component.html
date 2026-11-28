@@ -1,0 +1,46 @@
+<div class="lista-produtos">
+
+  <div *ngIf="carregando">
+    Carregando produtos...
+  </div>
+
+  <div *ngIf="erro">
+    {{ erro }}
+  </div>
+
+  <div class="grid-produtos" *ngIf="!carregando && !erro">
+
+    <mat-card *ngFor="let produto of produtos" class="card-produto">
+
+      <img
+        mat-card-image
+        [src]="obterImagem(produto.imagemOriginal)"
+        [alt]="produto.nome"
+      >
+
+      <mat-card-content>
+
+        <h2>{{ produto.nome }}</h2>
+
+        <p>{{ produto.descricao }}</p>
+
+        <p>{{ produto.preco }}</p>
+
+      </mat-card-content>
+
+      <mat-card-actions>
+
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="comprar(produto)">
+          Comprar
+        </button>
+
+      </mat-card-actions>
+
+    </mat-card>
+
+  </div>
+
+</div>
