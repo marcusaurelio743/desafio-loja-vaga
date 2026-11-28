@@ -64,7 +64,7 @@ export class ProdutoComponent implements OnInit {
 
   comprar(produto: produto): void {
 
-    this.router.navigate(['/compra'], {
+    this.router.navigate(['/compras'], {
       state: { produto: produto }
     });
 

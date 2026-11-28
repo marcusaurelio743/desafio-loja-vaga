@@ -1,0 +1,25 @@
+<div *ngIf="produto; else produtoNaoEncontrado">
+
+  <h1>Confirmar Compra</h1>
+
+  <img
+    [src]="obterImagem(produto.imagemOriginal)"
+    [alt]="produto.nome"
+    width="250"
+  >
+
+  <h2>{{ produto.nome }}</h2>
+
+  <p>{{ produto.descricao }}</p>
+
+  <button>
+    Continuar para pagamento
+  </button>
+
+</div>
+
+<ng-template #produtoNaoEncontrado>
+
+  <p>Produto não encontrado.</p>
+
+</ng-template>
