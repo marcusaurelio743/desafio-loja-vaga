@@ -1,3 +1,4 @@
+
 <div *ngIf="produto; else produtoNaoEncontrado">
 
   <h1>Confirmar Compra</h1>
@@ -12,9 +13,78 @@
 
   <p>{{ produto.descricao }}</p>
 
-  <button>
-    Continuar para pagamento
-  </button>
+  <h3>{{ produto.preco | currency:'BRL' }}</h3>
+
+  <hr>
+
+  <h2>Dados do comprador</h2>
+
+  <form [formGroup]="compraForm" (ngSubmit)="continuarCompra()">
+
+    <div fxLayout="column" fxFlex="400px">
+      <mat-form-field class="half-width">
+        <mat-label>Nome completo:</mat-label>
+        <input
+        matInput
+        id="nome"
+        type="text"
+        formControlName="nome"
+        placeholder="Digite seu nome"
+      >
+
+      <small
+        *ngIf="compraForm.get('nome')?.touched &&
+               compraForm.get('nome')?.invalid">
+        O nome é obrigatório.
+      </small>
+
+      </mat-form-field>
+    </div>
+
+    <br>
+
+    <div fxLayout="column" fxFlex="400px">
+      <mat-form-field class="half-width">
+        <mat-label>E-mail:</mat-label>
+        <input
+        matInput
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="Digite seu e-mail"
+      >
+
+      <small
+        *ngIf="compraForm.get('email')?.touched &&
+               compraForm.get('email')?.invalid">
+        Informe um e-mail válido.
+      </small>
+      </mat-form-field>
+
+
+    </div>
+
+    <br>
+
+    <div  fxLayout="column" fxFlex="400px">
+       <mat-form-field class="half-width">
+        <mat-label>Forma de pagamento:</mat-label>
+          <mat-select  id="metodo" formControlName="metodo">
+             <mat-option value="PIX">PIX</mat-option>
+              <mat-option value="CARTAO">Cartão de crédito</mat-option>
+          </mat-select>
+
+        </mat-form-field>
+
+    </div>
+
+    <br>
+
+    <button  mat-flat-button type="submit" color="primary">
+      Continuar para pagamento
+    </button>
+
+  </form>
 
 </div>
 

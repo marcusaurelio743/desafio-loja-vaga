@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 
+
 import { ProdutoService, produto } from '../service/produto.service';
 
 @Component({
@@ -14,6 +15,7 @@ import { ProdutoService, produto } from '../service/produto.service';
     CommonModule,
     MatCardModule,
     MatButtonModule
+
   ],
   templateUrl: './produto.component.html',
   styleUrl: './produto.component.scss'
