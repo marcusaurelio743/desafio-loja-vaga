@@ -1,15 +1,18 @@
-import { Component } from '@angular/core';
+import { Compra } from './../service/compra.service';
+import { Component,inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { produto } from '../service/produto.service';
 import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatSelectModule} from '@angular/material/select';
 import {MatButtonModule} from '@angular/material/button';
+import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
 import {
   FormBuilder,
   ReactiveFormsModule,
   Validators
 } from '@angular/forms';
+import { CompraService } from '../service/compra.service';
 
 @Component({
   selector: 'app-compra',
@@ -26,7 +29,9 @@ import {
 })
 export class CompraComponent {
   compraForm: any;
-  constructor(private fb: FormBuilder){
+  compraDoFormulario: Compra = {};
+  private _snackBar = inject(MatSnackBar);
+  constructor(private fb: FormBuilder, private compraService: CompraService){
      this.compraForm = this.fb.group({
     nome:['',Validators.required],
     email:['',Validators.required],
@@ -54,11 +59,27 @@ export class CompraComponent {
       this.compraForm.markAllAsTouched();
       return;
     }
-    const dadosCompra = {
-      idProduto: this.produto.id,
-      ...this.compraForm.value
+
+    this.compraDoFormulario = {
+    ...this.compraForm.value,
+    idProduto: this.produto.id
     };
-    console.log('dados preparado para compra ',dadosCompra);
+      // console.log('dados preparado para compra ',this.compraDoFormulario);
+      this.compraService.salvarProduto(this.compraDoFormulario).subscribe({
+    next: (result) => {
+      this._snackBar.open(
+        'Compra registrada com sucesso!',
+        'OK'
+      );
+    },
+    error: (erro) => {
+      this._snackBar.open(
+        'Não foi possível registrar a compra.',
+        'Fechar'
+      );
+      console.error('Erro ao registrar compra:', erro);
+    }
+  });
   }
 
 }
